@@ -15,6 +15,7 @@ This repo provides a portable setup for **Codex automatic session memory + recal
 - `scripts/agent-session-memory-notify.ps1`
 - `scripts/agent-session-memory-recall.ps1`
 - `scripts/install.ps1`
+- `scripts/uninstall.ps1`
 - `AGENTS.md` (instructions for coding agents)
 
 ## Prerequisites
@@ -45,7 +46,11 @@ This installer will:
 - preserve existing `developer_instructions` and append a managed memory block
 - set user env var `CODEX_AGENT_MEMORY_ROOT` (default `~\AgentSessionMemory`)
 
-### 3) Restart Codex`r`n`r`nClose and reopen Codex CLI.`r`n`r`n### Notify safety behavior
+### 3) Restart Codex
+
+Close and reopen Codex CLI.
+
+### Notify safety behavior
 
 - If your config already has an unrelated `notify`, installer **aborts** to avoid silent override.
 - To intentionally replace existing `notify`:
@@ -71,6 +76,24 @@ Get-ChildItem "$env:USERPROFILE\AgentSessionMemory" -Filter "sessionmemory-*.md"
 Get-Content "$env:USERPROFILE\AgentSessionMemory\last-recall.md"
 ```
 
+## Uninstall
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\uninstall.ps1
+```
+
+Optional: also remove memory notes folder.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\uninstall.ps1 -RemoveMemoryRoot
+```
+
+Behavior:
+
+- Restores newest `config.toml.bak-*` if present.
+- If no backup is found, removes only this project's managed `notify` and managed block in `developer_instructions`.
+- Removes `agent-session-memory-*.ps1` from `~/.codex/scripts`.
+
 ## Open in Obsidian
 
 Open this folder as a vault root:
@@ -84,10 +107,3 @@ Open this folder as a vault root:
 - If `config.toml` does not exist, run `codex` once, then rerun install.
 - If notify/recall seems inactive, restart terminal + Codex.
 - Installer creates a backup: `config.toml.bak-YYYYMMDD-HHMMSS`.
-
-## Uninstall (manual quick rollback)
-
-1. Restore latest backup `~/.codex/config.toml.bak-*` to `~/.codex/config.toml`.
-2. Optionally delete `~/.codex/scripts/agent-session-memory-*.ps1`.
-3. Optionally remove `%USERPROFILE%\AgentSessionMemory`.
-

@@ -3,7 +3,7 @@
 Scope: entire repository.
 
 ## Goal
-Help agents install and verify the Codex session-memory system on Windows.
+Help agents install, verify, and uninstall the Codex session-memory system on Windows.
 
 ## Standard workflow for agent tasks in this repo
 
@@ -29,7 +29,13 @@ Help agents install and verify the Codex session-memory system on Windows.
      - `codex exec --skip-git-repo-check "reply OK"`
    - Confirm files appear under `%USERPROFILE%\AgentSessionMemory`.
 
-5. **Safety rules**
+5. **Uninstall**
+   - Run:
+     - `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\uninstall.ps1`
+   - Optional full cleanup:
+     - `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\uninstall.ps1 -RemoveMemoryRoot`
+
+6. **Safety rules**
    - Do not remove unrelated config sections.
    - Always create/keep config backup before edits.
    - Keep scripts PowerShell 5 compatible unless user requests otherwise.
