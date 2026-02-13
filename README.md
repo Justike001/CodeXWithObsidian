@@ -42,12 +42,17 @@ This installer will:
 
 - copy scripts to `~/.codex/scripts`
 - back up `~/.codex/config.toml`
-- inject `notify` and `developer_instructions`
+- preserve existing `developer_instructions` and append a managed memory block
 - set user env var `CODEX_AGENT_MEMORY_ROOT` (default `~\AgentSessionMemory`)
 
-### 3) Restart Codex
+### 3) Restart Codex`r`n`r`nClose and reopen Codex CLI.`r`n`r`n### Notify safety behavior
 
-Close and reopen Codex CLI.
+- If your config already has an unrelated `notify`, installer **aborts** to avoid silent override.
+- To intentionally replace existing `notify`:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install.ps1 -ForceOverrideNotify
+```
 
 ## Optional custom paths
 
@@ -85,3 +90,4 @@ Open this folder as a vault root:
 1. Restore latest backup `~/.codex/config.toml.bak-*` to `~/.codex/config.toml`.
 2. Optionally delete `~/.codex/scripts/agent-session-memory-*.ps1`.
 3. Optionally remove `%USERPROFILE%\AgentSessionMemory`.
+

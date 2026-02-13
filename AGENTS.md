@@ -12,17 +12,24 @@ Help agents install and verify the Codex session-memory system on Windows.
      - `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install.ps1`
    - If user needs custom locations, use installer parameters.
 
-2. **Verify**
+2. **Notify safety check**
+   - If installer reports an existing unrelated `notify`, do **not** force override silently.
+   - Ask user whether to keep existing notify or replace it.
+   - Only use `-ForceOverrideNotify` after explicit user approval.
+
+3. **Verify**
    - Confirm Codex config exists at `%USERPROFILE%\.codex\config.toml`.
    - Confirm `notify` references `agent-session-memory-notify.ps1`.
-   - Confirm `developer_instructions` references `agent-session-memory-recall.ps1`.
+   - Confirm `developer_instructions` keeps existing content and contains managed block markers:
+     - `# >>> AGENT_SESSION_MEMORY_MANAGED >>>`
+     - `# <<< AGENT_SESSION_MEMORY_MANAGED <<<`
 
-3. **Runtime test**
+4. **Runtime test**
    - Run a minimal command:
      - `codex exec --skip-git-repo-check "reply OK"`
    - Confirm files appear under `%USERPROFILE%\AgentSessionMemory`.
 
-4. **Safety rules**
+5. **Safety rules**
    - Do not remove unrelated config sections.
    - Always create/keep config backup before edits.
    - Keep scripts PowerShell 5 compatible unless user requests otherwise.
